@@ -1,0 +1,30 @@
+{
+  "name": "river-typeset-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Curved-river map label typesetting desk with native glyph placement queries, reversible river order and offline acceptance corpus.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "echo 'pinned to 4 cores (0-3)'; taskset -c 0-3 node --experimental-strip-types bench/bench.ts",
+    "build:bench": "esbuild bench/bench-main.ts --bundle --platform=node --format=esm --outfile=dist-bench/bench-main.mjs --external:node:* --external:esbuild",
+    "bench:raw": "node --experimental-strip-types bench/bench.ts",
+    "fixtures": "node --experimental-strip-types scripts/build-fixtures.ts",
+    "font": "node --experimental-strip-types scripts/build-font-assets.ts",
+    "verify": "npm run test && npm run bench"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "fontkit": "^2.0.4",
+    "playwright": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}
